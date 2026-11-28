@@ -73,19 +73,16 @@ function EpisodeOrderingAdapter({ props }) {
 }
 
 function TvProviderSwitchAdapter({ props }) {
+  const [palette] = useState(readPalette);
   return <TvProviderSwitch
     model={props.model}
     labels={props.labels}
-    palette={{
-      text: 'var(--color-text)', textMuted: 'var(--color-text-muted)', border: 'var(--color-text)',
-      warningBorder: 'rgba(254, 154, 0, 0.4)', warningSoft: 'rgba(254, 154, 0, 0.1)',
-      radius: 'var(--theme-radius)', fontFamily: 'inherit',
-      focusStyle: { outlineStyle: 'solid', outlineWidth: 2, outlineColor: 'var(--color-accent)' },
-    }}
+    palette={palette}
     onMove={() => submitForm(props.actions.move, props.csrf, {
       switch_revision: props.model.switchRevision,
     })}
-    linkProps={href => ({ href })} />;
+    onCancel={() => navigate(props.model?.cancelUrl)}
+    onBack={() => navigate(props.model?.backUrl)} />;
 }
 
 function MetadataMatchResultsAdapter({ host, props }) {
